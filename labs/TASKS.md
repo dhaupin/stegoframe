@@ -27,3 +27,8 @@ stegoframe is an identity-agnostic steganographic transport middleware. It encry
 - **Added this `labs/` memory** so stegoframe carries the family convention (CHANGELOG + labs log) that every sibling repo holds. Previously it had neither.
 - **`.github/dependabot.yml`** lands with the family flow (weekly Monday, grouped minor/patch, `github-actions` ecosystem only - stegoframe declares no npm dependencies).
 - **No version bump** (1.0.0 = 1.0.0); a memory-convention pass.
+
+### 2026-12-02 - session: Agent time adopted
+
+- `AGENTS.md` carries the Agent time policy (railyard#125) near the top, before the architecture. Prose policy, not a battery check. No changelog: this tree carries none.
+- Gates: `npm test` green.
