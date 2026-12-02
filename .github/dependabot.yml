@@ -1,0 +1,28 @@
+# This repo declares no npm dependencies (railyard is a service, not a
+# package; stegoframe's package.json carries none), so only the
+# github-actions ecosystem applies: it moves the SHA-pinned `uses:` refs
+# (packstruct#69) without a hand-edit. Shape: railyard#31.
+
+# Updates target `staging`, the integration branch: a dependabot merge
+# cannot leave staging behind main and refuse the ff-sync (railyard#31).
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: staging
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        # Without this filter the group swallows majors too, contradicting the
+        # header: a major action bump deserves its own review. Matches the npm
+        # groups above and prestruct/freestruct.
+        update-types:
+          - minor
+          - patch
