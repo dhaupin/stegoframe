@@ -3,10 +3,14 @@
 # github-actions ecosystem applies: it moves the SHA-pinned `uses:` refs
 # (packstruct#69) without a hand-edit. Shape: railyard#31.
 
+# Updates target `staging`, the integration branch: a dependabot merge
+# cannot leave staging behind main and refuse the ff-sync (railyard#31).
+
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    target-branch: staging
     schedule:
       interval: weekly
       day: monday
